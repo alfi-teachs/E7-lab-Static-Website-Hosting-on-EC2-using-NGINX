@@ -30,9 +30,94 @@ sudo yum install nginx -y
 
 
 sudo systemctl start nginx
+
+
 sudo systemctl enable nginx
 
 
 Check status:
 
 systemctl status nginx
+
+
+
+5. Go to the web root directory
+
+NGINX serves websites from:
+
+/usr/share/nginx/html
+
+
+Move into the folder:
+
+cd /usr/share/nginx/html
+
+Check files:
+
+ls
+
+
+6. Remove default files (optional)
+
+
+sudo rm -rf ./*
+
+
+7. Upload your website
+
+Copy your website zip from your local system:
+
+scp -i key.pem website.zip ec2-user@PUBLIC-IP:/home/ec2-user
+
+
+8. Unzip the website
+
+
+unzip website.zip
+
+Usually this creates a folder like:
+
+neogym-html
+
+
+9. Move website files to the web root
+
+Copy all files from the folder:
+
+sudo cp -r neogym-html/* /usr/share/nginx/html/
+
+
+Now confirm:
+
+ls /usr/share/nginx/html
+
+You should see:
+
+index.html
+css
+js
+images
+
+
+10. Restart NGINX
+
+
+sudo systemctl restart nginx
+
+
+11. Open the website
+
+In the browser enter:
+
+http://PUBLIC-IP
+
+Your website should load.
+
+
+
+
+
+
+
+   
+
