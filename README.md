@@ -17,7 +17,7 @@ From your terminal:
 ssh -i key.pem ec2-user@PUBLIC-IP
 
 
-#step 3 Install NGINX
+# step 3 Install NGINX
 
 For Amazon Linux:
 
@@ -25,7 +25,7 @@ For Amazon Linux:
 sudo yum install nginx -y
 
 
-#step 4 Start the web server
+# step 4 Start the web server
 
 
 sudo systemctl start nginx
@@ -38,7 +38,7 @@ Check status:
 
 systemctl status nginx
 
-#step 5 Go to the web root directory
+# step 5 Go to the web root directory
 
 NGINX serves websites from:
 
@@ -52,19 +52,19 @@ Check files:
 
 ls
 
-#step 6 Remove default files (optional)
+# step 6 Remove default files (optional)
 
 sudo rm -rf ./*
 
 
-#step 7 Upload your website
+# step 7 Upload your website
 
 Copy your website zip from your local system:
 
 scp -i key.pem website.zip ec2-user@PUBLIC-IP:/home/ec2-user
 
 
-#step 8. Unzip the website
+# step 8. Unzip the website
 
 
 unzip website.zip
@@ -74,12 +74,11 @@ Usually this creates a folder like:
 neogym-html
 
 
-#step 9. Move website files to the web root
+# step 9. Move website files to the web root
 
 Copy all files from the folder:
 
 sudo cp -r neogym-html/* /usr/share/nginx/html/
-
 
 Now confirm:
 
@@ -92,26 +91,15 @@ css
 js
 images
 
-
-#step 10 Restart NGINX
-
+# step 10 Restart NGINX
 
 sudo systemctl restart nginx
 
 
- #step11 Open the website
+ # step11 Open the website
 
 In the browser enter:
 
 http://PUBLIC-IP
 
 Your website should load.
-
-
-
-
-
-
-
-   
-
