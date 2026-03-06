@@ -1,8 +1,7 @@
 # E7-lab-Static-Website-Hosting-on-EC2-using-NGINX
 objective :   Launching an Amazon EC2 instance, installing a web server like NGINX, placing website files in the server’s web root, and serving the site through the instance’s public IP.
 
-
-1. Launch the EC2 instance
+# step 1Launch the EC2 instance
 
 Create an EC2 instance with:
 
@@ -11,14 +10,14 @@ Amazon Linux / Ubuntu
 Allow HTTP (80) and SSH (22) in the Security Group.
 
 
-2. Connect to the server
+# step2 Connect to the server
 
 From your terminal:
 
 ssh -i key.pem ec2-user@PUBLIC-IP
 
 
-3. Install NGINX
+#step 3 Install NGINX
 
 For Amazon Linux:
 
@@ -26,7 +25,7 @@ For Amazon Linux:
 sudo yum install nginx -y
 
 
-4. Start the web server
+#step 4 Start the web server
 
 
 sudo systemctl start nginx
@@ -39,14 +38,11 @@ Check status:
 
 systemctl status nginx
 
-
-
-5. Go to the web root directory
+#step 5 Go to the web root directory
 
 NGINX serves websites from:
 
 /usr/share/nginx/html
-
 
 Move into the folder:
 
@@ -56,21 +52,19 @@ Check files:
 
 ls
 
-
-6. Remove default files (optional)
-
+#step 6 Remove default files (optional)
 
 sudo rm -rf ./*
 
 
-7. Upload your website
+#step 7 Upload your website
 
 Copy your website zip from your local system:
 
 scp -i key.pem website.zip ec2-user@PUBLIC-IP:/home/ec2-user
 
 
-8. Unzip the website
+#step 8. Unzip the website
 
 
 unzip website.zip
@@ -80,7 +74,7 @@ Usually this creates a folder like:
 neogym-html
 
 
-9. Move website files to the web root
+#step 9. Move website files to the web root
 
 Copy all files from the folder:
 
@@ -99,13 +93,13 @@ js
 images
 
 
-10. Restart NGINX
+#step 10 Restart NGINX
 
 
 sudo systemctl restart nginx
 
 
-11. Open the website
+ #step11 Open the website
 
 In the browser enter:
 
